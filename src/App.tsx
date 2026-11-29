@@ -22,7 +22,7 @@ import { ResumoReserva } from "./pages/ResumoReserva/ResumoReserva";
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <UsuarioProvider>
         <ReservasProvider>
           <Routes>

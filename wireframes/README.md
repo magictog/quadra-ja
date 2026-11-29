@@ -7,7 +7,7 @@ Telas mobile em baixa fidelidade (largura de 360 px, tons de cinza). Elas mostra
 | tela_01.png | Início | Header, botão primário, chips de esporte, QuadraCard compacto |
 | tela_02.png | Esportes | Header, card de esporte |
 | tela_03.png | Buscar quadras | campos de busca e filtro, QuadraCard padrão e QuadraCard grátis (tracejado) |
-| tela_04.png | Detalhe da quadra | foto com crédito, Estrelas, selos, caixa de preço, lista de estrutura, avaliação |
+| tela_04.png | Detalhe da quadra | foto com crédito, selos, caixa de preço, lista de estrutura |
 | tela_05.png | Escolher horário | SeletorHorario (livre, escolhido, ocupado), botão primário |
 | tela_06.png | Resumo da reserva | lista de dados, aviso da regra de cancelamento |
 | tela_07.png | Pagamento | opções Pix e Cartão, formulário |

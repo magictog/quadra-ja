@@ -4,13 +4,11 @@ Trabalho da UC de Usabilidade, desenvolvimento web, mobile e jogos.
 
 ## Integrantes
 
-| Pessoa | Nome | Telas |
-|---|---|---|
-| 1 | Gabriel Fornicola Amorim | Início · Como funciona · Ajuda e contato |
-| 2 | Felipe Oliveira Soares | Esportes · Buscar quadras · Detalhe da quadra |
-| 3 | Matheus Tognon Siqueira | Escolher horário · Resumo da reserva · Pagamento |
-| 4 | Thiago Ferreira Lima Gonçalves | Reserva confirmada · Minhas reservas · Cadastrar minha quadra |
-| 5 | Gabriel de Almeida do Carmo | Login · Cadastro · Perfil |
+- Felipe Oliveira Soares
+- Gabriel de Almeida do Carmo
+- Gabriel Fornicola Amorim
+- Matheus Tognon Siqueira
+- Thiago Ferreira Lima Gonçalves
 
 ## A aplicação
 
@@ -18,15 +16,24 @@ Um site para achar e reservar quadras esportivas (society, futsal, tênis, beach
 
 **O problema que o site resolve.** Na pesquisa, 24 das 25 quadras não mostram o preço e nenhuma tem agenda online: tudo é pelo WhatsApp. Por isso o site mostra o preço no card, os horários livres na hora de reservar e a regra de cancelamento antes do pagamento.
 
-## Como rodar
+## Site no ar
+
+https://magictog.github.io/quadra-ja/
+
+O GitHub Pages publica o site sozinho a cada commit na `main` (arquivo `.github/workflows/deploy.yml`).
+
+## Como rodar no computador
 
 ```bash
 npm install
-cp .env.example .env    # e troque SEU_ENDPOINT pelo seu endereço do crudcrud.com
-npm run dev
+npm run dev             # abre em http://localhost:5173/quadra-ja/
 ```
 
-O CrudCrud guarda as reservas, os usuários e os anúncios (recursos `/reservas`, `/usuarios` e `/anuncios`). O endereço gratuito vale por 24 horas: depois, gere outro em crudcrud.com e troque no `.env`.
+## Onde os dados ficam
+
+As reservas, os usuários e os anúncios ficam guardados no próprio navegador (`localStorage`), em três listas: `reservas`, `usuarios` e `anuncios`. Começamos com a API de testes CrudCrud, como na aula, mas ela saiu do ar. Como só os services mexiam nos dados, trocamos apenas a pasta `services`: os contexts e as telas continuaram iguais.
+
+Cada navegador tem os seus próprios dados. Para começar do zero, é só limpar os dados do site no navegador.
 
 ## As 15 telas
 
@@ -59,7 +66,6 @@ Wireframes das telas mobile (baixa fidelidade, 360 px): pasta [`/wireframes`](./
 | `SeletorHorario` | Escolher horário, modal Remarcar | horário livre, `--escolhido`, ocupado ou já passou (desativado) |
 | `RemarcarModal` | Minhas reservas | — |
 | `FormularioUsuario` | Cadastro, Perfil | vazio (cadastro) ou preenchido (edição) |
-| `Estrelas` | cards, detalhe, avaliações | com total de avaliações ou só a nota |
 | `Header` | todas as telas | menu fechado ou `--aberto` (celular) |
 | `Rodape` | todas as telas | — |
 | botão (`.botao`) | todas as telas | `--primario`, `--secundario`, `--perigo`, `--largo`, desativado |
@@ -75,7 +81,7 @@ src/
   components/        uma pasta por componente: Nome.tsx + Nome.css (BEM)
   pages/             uma pasta por tela: Nome.tsx + Nome.css
   contexts/          ReservasContext (reservas) e UsuarioContext (login)
-  services/          api.ts (axios) e um service por recurso do CrudCrud
+  services/          api.ts (ler e salvar listas no navegador) e um service por recurso
   types/             Quadra, Reserva, Usuario
   data/              quadrasIniciais.ts (as 25 quadras) e esportes.ts
   utils/             formatos.ts (datas e preço)
@@ -85,10 +91,10 @@ public/fotos/        fotos das quadras
 
 ## Conceitos da disciplina usados
 
-- **Separação de responsabilidades:** só os services falam com a API; os contexts guardam o estado; as telas mostram.
+- **Separação de responsabilidades:** só os services mexem nos dados salvos; os contexts guardam o estado; as telas mostram. Foi isso que permitiu trocar o CrudCrud pelo navegador mexendo só nos services.
 - **Context + hook próprio:** `useReservas()` e `useUsuario()`.
 - **Estado derivado com `filter`:** a busca, os horários ocupados e as abas de Minhas reservas saem da mesma lista, sem cópias.
-- **POST × PUT:** criar reserva é POST; remarcar e cancelar são PUT (cancelar não apaga, muda o `status`).
+- **Criar × alterar (o antigo POST × PUT):** criar reserva acrescenta um item novo com `_id`; remarcar e cancelar trocam o item que já existe (cancelar não apaga, muda o `status`).
 - **Imutabilidade:** spread (`{ ...reserva, status: "cancelada" }`) e `map` para trocar só o item alterado.
 - **Componente reaproveitado:** `SeletorHorario` (tela e modal) e `FormularioUsuario` (cadastro e perfil).
 - **Modal que bloqueia o fundo:** `position: fixed; inset: 0`, como o TaskModal.
@@ -96,5 +102,4 @@ public/fotos/        fotos das quadras
 ## Créditos
 
 - Fotos: sites oficiais das quadras ou perfil de cada uma no Google Maps. O crédito aparece embaixo da foto, na tela de detalhe.
-- Avaliações: resumidas com outras palavras a partir do Google Maps, com o autor identificado só pelo primeiro nome e a inicial.
 - Ícones: [Lucide](https://lucide.dev).

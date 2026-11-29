@@ -23,7 +23,7 @@ export function ReservaConfirmada() {
       </p>
       <p>Valor pago: <strong>{formatarPreco(reserva.valor)}</strong></p>
 
-      {/* O código é o fim do _id criado pelo CrudCrud */}
+      {/* O código é o fim do _id criado na hora de salvar a reserva */}
       <p className="confirmada__codigo">Código: {reserva._id.slice(-6).toUpperCase()}</p>
 
       <div className="confirmada__acoes">

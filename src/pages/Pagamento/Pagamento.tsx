@@ -1,4 +1,4 @@
-// Tela 7 · Pagamento (simulado): escolhe Pix ou cartão e cria a reserva no CrudCrud.
+// Tela 7 · Pagamento (simulado): escolhe Pix ou cartão e cria a reserva pelo ReservasContext.
 import { CreditCard, QrCode } from "lucide-react";
 import { useState } from "react";
 import type { FormEvent } from "react";

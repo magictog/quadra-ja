@@ -1,4 +1,4 @@
-// Uma reserva salva no CrudCrud. O _id é criado pelo próprio CrudCrud.
+// Uma reserva salva. O _id é criado pelo reservaService na hora de salvar.
 
 export type FormaPagamento = "pix" | "cartao";
 

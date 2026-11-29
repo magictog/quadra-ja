@@ -80,28 +80,6 @@
   margin-top: 3px;
 }
 
-.detalhe__avaliacoes {
-  display: grid;
-  gap: var(--espaco-m);
-}
-
-.detalhe__avaliacao {
-  margin: 0;
-  padding: var(--espaco-m);
-  border-radius: var(--raio);
-  background: var(--cor-cartao);
-  border-left: 4px solid var(--cor-destaque);
-}
-
-.detalhe__avaliacao p {
-  margin: var(--espaco-p) 0;
-}
-
-.detalhe__avaliacao footer {
-  font-size: 0.85rem;
-  color: var(--cor-texto-suave);
-}
-
 @media (min-width: 768px) {
   .detalhe__foto {
     height: 340px;
@@ -110,9 +88,5 @@
   .detalhe__cabecalho {
     grid-template-columns: 2fr 1fr;
     align-items: start;
-  }
-
-  .detalhe__avaliacoes {
-    grid-template-columns: repeat(2, 1fr);
   }
 }

@@ -23,5 +23,5 @@ dist-ssr
 *.sln
 *.sw?
 
-# endereço do CrudCrud (cada um cria o seu)
+# configurações locais de cada um
 .env

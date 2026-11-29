@@ -32,7 +32,7 @@ export function ReservasProvider({ children }: Readonly<ReservasProviderProps>) 
   const [erro, setErro] = useState("");
   const [rascunho, setRascunho] = useState<RascunhoReserva | null>(null);
 
-  // Carrega as reservas do CrudCrud uma vez, quando o site abre.
+  // Carrega as reservas salvas uma vez, quando o site abre.
   useEffect(() => {
     async function carregarReservas() {
       try {

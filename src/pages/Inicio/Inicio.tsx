@@ -1,4 +1,4 @@
-// Tela 1 · Início: chamada principal, atalhos de esporte e quadras mais bem avaliadas.
+// Tela 1 · Início: chamada principal, atalhos de esporte e quadras em destaque.
 import { Search } from "lucide-react";
 import { Link } from "react-router-dom";
 import { QuadraCard } from "../../components/QuadraCard/QuadraCard";
@@ -7,8 +7,9 @@ import { quadrasIniciais } from "../../data/quadrasIniciais";
 import "./Inicio.css";
 
 export function Inicio() {
-  // As 4 com nota mais alta. O [...] faz uma cópia para não mudar a lista original.
-  const destaques = [...quadrasIniciais].sort((a, b) => b.nota - a.nota).slice(0, 4);
+  // Uma quadra de cada esporte, escolhida pelo grupo. O filter monta a lista pelo id.
+  const idsEmDestaque = [1, 8, 15, 16];
+  const destaques = quadrasIniciais.filter((quadra) => idsEmDestaque.includes(quadra.id));
 
   return (
     <>
@@ -32,7 +33,7 @@ export function Inicio() {
           ))}
         </div>
 
-        <h2>Mais bem avaliadas</h2>
+        <h2>Quadras em destaque</h2>
         <div className="inicio__destaques">
           {destaques.map((quadra) => (
             <QuadraCard key={quadra.id} quadra={quadra} compacto />

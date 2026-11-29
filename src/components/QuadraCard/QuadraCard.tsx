@@ -5,7 +5,6 @@ import { Link } from "react-router-dom";
 import { nomeDoEsporte } from "../../data/esportes";
 import type { Quadra } from "../../types/Quadra";
 import { formatarPreco } from "../../utils/formatos";
-import { Estrelas } from "../Estrelas/Estrelas";
 import "./QuadraCard.css";
 
 type QuadraCardProps = {
@@ -25,7 +24,7 @@ export function QuadraCard({ quadra, compacto = false }: Readonly<QuadraCardProp
     <Link className={classes} to={`/quadras/${quadra.id}`}>
       <img
         className="quadra-card__foto"
-        src={`/fotos/${quadra.fotos[0]}`}
+        src={`${import.meta.env.BASE_URL}fotos/${quadra.fotos[0]}`}
         alt={`Foto da ${quadra.nome}`}
         loading="lazy"
       />
@@ -44,7 +43,6 @@ export function QuadraCard({ quadra, compacto = false }: Readonly<QuadraCardProp
         </p>
 
         <div className="quadra-card__rodape">
-          <Estrelas nota={quadra.nota} total={compacto ? undefined : quadra.totalAvaliacoes} />
           {gratis ? (
             <span className="selo selo--gratis">Grátis</span>
           ) : (

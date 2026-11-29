@@ -1,5 +1,5 @@
 // Camada de serviço dos anúncios: o dono de uma quadra pede para entrar no site.
-import { api } from "./api";
+import { lerLista, salvarLista } from "./api";
 
 export type Anuncio = {
   nomeQuadra: string;
@@ -11,5 +11,5 @@ export type Anuncio = {
 };
 
 export async function enviarAnuncio(anuncio: Anuncio) {
-  await api.post("/anuncios", anuncio);
+  salvarLista("anuncios", [...lerLista<Anuncio>("anuncios"), anuncio]);
 }

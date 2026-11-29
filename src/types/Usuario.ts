@@ -1,4 +1,4 @@
-// Um usuário salvo no CrudCrud.
+// Um usuário cadastrado no site.
 
 export type Usuario = {
   _id: string;

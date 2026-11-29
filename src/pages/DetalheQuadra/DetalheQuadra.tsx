@@ -1,8 +1,7 @@
-// Tela 4 · Detalhe da quadra: fotos com crédito, preço, estrutura, horário e avaliações.
+// Tela 4 · Detalhe da quadra: fotos com crédito, preço, estrutura e horário.
 // O id vem do endereço (/quadras/8) pelo useParams.
 import { Car, Clock, House, MapPin, ShowerHead } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
-import { Estrelas } from "../../components/Estrelas/Estrelas";
 import { nomeDoEsporte } from "../../data/esportes";
 import { buscarQuadra, linkDoMaps } from "../../data/quadrasIniciais";
 import { formatarPreco } from "../../utils/formatos";
@@ -32,7 +31,7 @@ export function DetalheQuadra() {
     <div className="pagina detalhe">
       <div className="detalhe__fotos">
         {quadra.fotos.map((foto) => (
-          <img className="detalhe__foto" key={foto} src={`/fotos/${foto}`} alt={`Foto da ${quadra.nome}`} />
+          <img className="detalhe__foto" key={foto} src={`${import.meta.env.BASE_URL}fotos/${foto}`} alt={`Foto da ${quadra.nome}`} />
         ))}
       </div>
       <p className="detalhe__credito">{quadra.creditoFoto}</p>
@@ -40,7 +39,6 @@ export function DetalheQuadra() {
       <div className="detalhe__cabecalho">
         <div>
           <h1>{quadra.nome}</h1>
-          <Estrelas nota={quadra.nota} total={quadra.totalAvaliacoes} />
           <div className="detalhe__esportes">
             {quadra.esportes.map((esporte) => (
               <span className="selo" key={esporte}>{nomeDoEsporte(esporte)}</span>
@@ -74,18 +72,6 @@ export function DetalheQuadra() {
         <li><ShowerHead size={18} /><span>Vestiário: {simOuNao(quadra.vestiario)}</span></li>
         <li><Car size={18} /><span>Estacionamento: {simOuNao(quadra.estacionamento)}</span></li>
       </ul>
-
-      <h2>O que dizem no Google</h2>
-      {quadra.avaliacoes.length === 0 && <p>Ainda não há avaliações resumidas desta quadra.</p>}
-      <div className="detalhe__avaliacoes">
-        {quadra.avaliacoes.map((avaliacao) => (
-          <blockquote className="detalhe__avaliacao" key={avaliacao.autor}>
-            <Estrelas nota={avaliacao.estrelas} />
-            <p>{avaliacao.texto}</p>
-            <footer>{avaliacao.autor} · {avaliacao.data}</footer>
-          </blockquote>
-        ))}
-      </div>
     </div>
   );
 }

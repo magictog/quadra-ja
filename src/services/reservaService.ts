@@ -1,23 +1,25 @@
-// Camada de serviço das reservas: só este arquivo conversa com a API.
-// Os componentes usam estas funções sem saber nada de HTTP.
+// Camada de serviço das reservas: só este arquivo mexe nos dados guardados.
+// Os componentes usam estas funções sem saber onde as reservas ficam.
 import type { NovaReserva, Reserva } from "../types/Reserva";
-import { api } from "./api";
+import { lerLista, novoId, salvarLista } from "./api";
 
-const RECURSO = "/reservas";
+const RECURSO = "reservas";
 
 export async function listarReservas() {
-  const resposta = await api.get<Reserva[]>(RECURSO);
-  return resposta.data;
+  return lerLista<Reserva>(RECURSO);
 }
 
-// POST cria um registro novo. O CrudCrud devolve a reserva já com o _id.
+// Criar (era o POST): a reserva ganha um _id e entra no fim da lista.
 export async function criarReserva(reserva: NovaReserva) {
-  const resposta = await api.post<Reserva>(RECURSO, reserva);
-  return resposta.data;
+  const criada: Reserva = { ...reserva, _id: novoId() };
+  salvarLista(RECURSO, [...lerLista<Reserva>(RECURSO), criada]);
+  return criada;
 }
 
-// PUT altera um registro que já existe. O _id vai no endereço, não nos dados.
+// Alterar (era o PUT): troca na lista só a reserva com aquele _id.
 export async function alterarReserva(id: string, reserva: NovaReserva) {
-  await api.put(`${RECURSO}/${id}`, reserva);
-  return { ...reserva, _id: id };
+  const alterada: Reserva = { ...reserva, _id: id };
+  const lista = lerLista<Reserva>(RECURSO).map((item) => (item._id === id ? alterada : item));
+  salvarLista(RECURSO, lista);
+  return alterada;
 }

@@ -12,13 +12,6 @@ export type Esporte =
 
 export type Zona = "Norte" | "Sul" | "Leste" | "Oeste";
 
-export type Avaliacao = {
-  autor: string;
-  estrelas: number;
-  data: string;
-  texto: string;
-};
-
 export type Quadra = {
   id: number;
   nome: string;
@@ -26,8 +19,6 @@ export type Quadra = {
   bairro: string;
   zona: Zona;
   endereco: string;
-  nota: number;
-  totalAvaliacoes: number;
   // null = a quadra não informa (não inventamos o dado)
   coberta: boolean | null;
   piso: string;
@@ -38,5 +29,4 @@ export type Quadra = {
   horario: string;
   fotos: string[];
   creditoFoto: string;
-  avaliacoes: Avaliacao[];
 };

@@ -1,4 +1,4 @@
-// Tela 13 · Cadastrar minha quadra: o dono preenche os dados e o anúncio vai para o CrudCrud.
+// Tela 13 · Cadastrar minha quadra: o dono preenche os dados e o anúncio fica salvo pelo anuncioService.
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { esportes } from "../../data/esportes";
